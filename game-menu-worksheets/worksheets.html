@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Menu Worksheets</title>
-<meta name="claude:search" content="Printable worksheets for trainee games testers, built around the main menu and load and save screens of a made-up game called Lantern Hollow. Learners spot vague steps, write and order button-press steps, predict which screen and highlight they will see, write a test case and mark pass or fail from run results. Also a test case writing workbook and QA training handout.">
+<meta name="claude:search" content="Printable worksheets for trainee games testers, built around the main menu and load and save screens of a made-up game called Lantern Hollow. Learners spot vague steps, write and order button-press steps, predict which screen and highlight they will see, write a test case and mark pass or fail from run results. Answers can be typed in, save in the browser and export as a completed copy, or the sheets can be printed. Also a test case writing workbook and QA training handout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@
    COLOUR hollow green #1d5c48, deep moss #12302a for screens, lantern gold #ffd166 for the highlight, white paper.
    TYPE Atkinson Hyperlegible throughout; Fredoka for anything the game shows on screen.
    LAYOUT one sheet per exercise, A4 when printed; on screen, paper sheets on a desk, one column, stacking cleanly on a phone. */
-:root{color-scheme:light dark;--desk:light-dark(#e3e8e4,#141a17);--ink:#18201c;--paper:#fff;--green:#1d5c48;--char:#22302b;--soft:#4f5a55;--line:#86908b;--tag:#eef3ef;--moss:#12302a;--gold:#ffd166;--cream:#f4ecd2}
+:root{color-scheme:light dark;--desk:light-dark(#e3e8e4,#141a17);--ink:#18201c;--paper:#fff;--green:#1d5c48;--char:#22302b;--soft:#4f5a55;--line:#86908b;--tag:#eef3ef;--moss:#12302a;--gold:#ffd166;--cream:#f4ecd2;--pen:#1c3f94}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -45,8 +45,6 @@ th{background:var(--char);color:#fff;font-weight:700;border-color:var(--char)}
 .scr{font-family:Fredoka,"Trebuchet MS",sans-serif;background:var(--moss);color:var(--gold);padding:1px 8px;border-radius:4px;white-space:nowrap}
 .box{display:inline-block;width:22px;height:22px;border:2px solid var(--char);border-radius:4px;vertical-align:-5px;margin-right:6px}
 .write{height:46px}
-.lines{margin:6px 0 14px}
-.lines div{border-bottom:1.5px solid var(--line);height:42px}
 .rules{padding-left:1.5em;margin:6px 0 0}
 .rules li{margin-bottom:4px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 18px}
@@ -54,7 +52,6 @@ th{background:var(--char);color:#fff;font-weight:700;border-color:var(--char)}
 .card b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--char);color:#fff}
 .slots{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px;padding:0;list-style:none}
 .slots li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:var(--soft)}
-.slots span{display:block;width:56px;height:56px;border:2px solid var(--char);border-radius:8px}
 .role{background:#fbf1d4;border-radius:8px;padding:12px 16px;margin:12px 0}
 .role p{margin:0 0 6px}
 .role ul{margin:0;padding-left:1.2em}
@@ -100,7 +97,39 @@ td.n{width:2.4em;text-align:center;font-weight:700}
 .pad svg{width:100%;height:auto}
 .pad ul{margin:0;padding-left:1.2em}
 .setups td:first-child{font-weight:700;white-space:nowrap}
-@media(max-width:600px){body{font-size:17px}table{font-size:15px}th,td{padding:6px}h2{font-size:28px}.sheet{padding:18px 14px}.shots{grid-template-columns:minmax(0,1fr)}.parts{columns:1}.pad{grid-template-columns:minmax(0,1fr)}.pad svg{max-width:240px}}
+/* fillable answers: learner writing shows in pen blue */
+.f{display:block;width:100%;min-height:1.6em;margin:0;padding:2px 4px;border:0;border-radius:3px;background-color:transparent;color:var(--pen);font:inherit;line-height:1.35;resize:none;overflow:hidden}
+.f:hover{background-color:#1d5c480f}
+.f:focus{outline:2px solid var(--green);outline-offset:1px;background-color:#fffbe6}
+td:has(>.f){padding:4px 6px}
+.lined{--lh:42px;line-height:var(--lh);min-height:var(--lh);padding:0 4px;margin:6px 0 14px;background-image:repeating-linear-gradient(transparent 0 calc(var(--lh) - 1.5px),var(--line) calc(var(--lh) - 1.5px) var(--lh))}
+.let{text-align:center;font-weight:700;font-size:22px;text-transform:uppercase}
+.slots .slot{width:56px;height:56px;padding:0;border:2px solid var(--char);border-radius:8px;text-align:center;font-size:26px;font-weight:700;text-transform:uppercase}
+.tick{appearance:none;display:block;width:30px;height:30px;margin:0 auto;border:2px solid var(--char);border-radius:5px;background:#fff center/20px no-repeat;cursor:pointer}
+.tick:checked{border-color:var(--green);background-color:var(--green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.5l4.5 4.5L17 5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.tick:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+td.tk{vertical-align:middle}
+.pfc{white-space:nowrap;vertical-align:middle}
+.pfo{display:inline-block;margin:0 2px;position:relative}
+.pfo input{position:absolute;opacity:0;width:1px;height:1px}
+.pfo span{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--char);border-radius:50%;font-weight:700;cursor:pointer}
+.pfo input:checked+span{background:var(--pen);border-color:var(--pen);color:#fff}
+.pfo input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.name input{width:calc(100% - 3.6em);padding:0 4px;border:0;background:transparent;color:var(--pen);font:inherit;font-size:17px}
+.name input:focus{outline:2px solid var(--green);background:#fffbe6}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:-28px 0 24px;padding:10px 16px;border-radius:0 0 8px 8px;background:var(--char);color:#fff}
+.bar p{margin:0;font-size:16px}
+.bar .acts,.bar .sure{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .sure[hidden],.bar .acts[hidden]{display:none}
+.btn{min-height:44px;padding:8px 18px;border:2px solid var(--gold);border-radius:8px;background:var(--gold);color:#17241e;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;border-color:#ffffff80}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.done-note{margin:0 0 24px;padding:14px 18px;border-radius:8px;background:var(--paper);border-left:6px solid var(--pen);font-size:17px}
+.ans{white-space:pre-wrap;overflow-wrap:anywhere}
+.ans.let{text-align:center}
+.ans.slot{display:block;line-height:52px;text-align:center}
+.done input[type=radio]{pointer-events:none}
+@media(max-width:600px){body{font-size:17px}table{font-size:15px}th,td{padding:6px}h2{font-size:28px}.sheet{padding:18px 14px}.shots{grid-template-columns:minmax(0,1fr)}.parts{columns:1}.pad{grid-template-columns:minmax(0,1fr)}.pad svg{max-width:240px}.f{font-size:16px}.bar{margin-inline:-16px;border-radius:0}}
 @media(prefers-reduced-motion:no-preference){.blink{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
 @media print{
   @page{size:A4;margin:14mm}
@@ -121,11 +150,16 @@ td.n{width:2.4em;text-align:center;font-weight:700}
   .goal{margin:8px 0 10px;padding:8px 14px}
   .case td{height:34px}
   .write{height:34px}
-  .lines div{height:32px}
+  .lined{--lh:32px}
+  .bar{display:none}
+  .f:hover,.f:focus{background-color:transparent;outline:0}
+  .lined,.tick,.pfo span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .done-note{margin:0 0 10px;padding:6px 12px;font-size:11pt;border:1.5px solid var(--line);border-left:6px solid var(--pen)}
   .rules li{margin-bottom:1px}
   .cards{gap:6px;margin:6px 0 10px}
   .card{padding:6px 12px}
-  .slots span{width:46px;height:46px}
+  .slots .slot{width:46px;height:46px}
+  .ans.slot{line-height:42px}
   .role{padding:8px 14px;margin:8px 0}
   .newpage{break-before:page}
   .shots{gap:10px 16px;margin:6px 0 8px}
@@ -164,7 +198,7 @@ td.n{width:2.4em;text-align:center;font-weight:700}
 <header class="cover">
   <div>
     <h1>Lantern Hollow menu: worksheets</h1>
-    <p>Practise writing test steps a tester can follow exactly. The subject is the main menu and the load and save screens of a made-up game. Keep the reference card beside you. Write on the sheets in pen or pencil.</p>
+    <p>Practise writing test steps a tester can follow exactly. The subject is the main menu and the load and save screens of a made-up game. Keep the reference card beside you. Type your answers in the boxes, or print the sheets and write on them. When you finish, press <b>Export my answers</b> and hand in the file it saves.</p>
     <ul class="toc">
       <li><a href="#ref">Reference card</a></li>
       <li><a href="#ex1">1. Clear or vague?</a></li>
@@ -177,6 +211,11 @@ td.n{width:2.4em;text-align:center;font-weight:700}
   </div>
 </header>
 <main>
+<div class="bar" id="bar">
+  <p id="status" role="status">Your answers save on this computer as you type.</p>
+  <div class="acts" id="acts"><button type="button" class="btn" id="exp">Export my answers</button><button type="button" class="btn ghost" id="clr">Start again</button></div>
+  <div class="sure" id="sure" hidden><p>Delete all your answers on this computer?</p><button type="button" class="btn" id="yes">Yes, delete them</button><button type="button" class="btn ghost" id="no">Keep them</button></div>
+</div>
 
 <section class="sheet first" id="ref">
   <div class="top"><span><b>Reference card</b> Keep this beside you</span></div>
@@ -296,31 +335,31 @@ td.n{width:2.4em;text-align:center;font-weight:700}
 </section>
 
 <section class="sheet" id="ex1">
-  <div class="top"><span><b>Exercise 1</b> Clear or vague?</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 1</b> Clear or vague?</span><label class="name">Name: <input class="nm" id="ex1-name" data-k="name" autocomplete="name"></label></div>
   <h2>Clear or vague?</h2>
   <p>Read each step. Would the player know exactly what to do? Tick <b>Clear</b> or <b>Vague</b>. If it's vague, write a clear step instead.</p>
   <div class="wrap"><table>
     <thead><tr><th>#</th><th>Step</th><th class="pf">Clear</th><th class="pf">Vague</th><th>Your clear step (if it was vague)</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td>Load the game</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">2</td><td>Press A</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">3</td><td>Go to Settings</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">4</td><td>Press Down twice</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">5</td><td>Select Load Game</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">6</td><td>Press the button</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">7</td><td>Press B to go back to the main menu</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">8</td><td>Turn the music down</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">9</td><td>Press Left 3 times to set Music to 4</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
-      <tr><td class="n">10</td><td>Pick Slot 2</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">1</td><td>Load the game</td><td class="tk"><input type="radio" class="tick" name="ex1-r1" id="ex1-r1-clear" value="Clear" aria-label="Row 1: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r1" id="ex1-r1-vague" value="Vague" aria-label="Row 1: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r1-c4" data-k="ex1-t1-r1-c4" aria-label="Row 1, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">2</td><td>Press A</td><td class="tk"><input type="radio" class="tick" name="ex1-r2" id="ex1-r2-clear" value="Clear" aria-label="Row 2: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r2" id="ex1-r2-vague" value="Vague" aria-label="Row 2: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r2-c4" data-k="ex1-t1-r2-c4" aria-label="Row 2, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">3</td><td>Go to Settings</td><td class="tk"><input type="radio" class="tick" name="ex1-r3" id="ex1-r3-clear" value="Clear" aria-label="Row 3: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r3" id="ex1-r3-vague" value="Vague" aria-label="Row 3: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r3-c4" data-k="ex1-t1-r3-c4" aria-label="Row 3, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">4</td><td>Press Down twice</td><td class="tk"><input type="radio" class="tick" name="ex1-r4" id="ex1-r4-clear" value="Clear" aria-label="Row 4: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r4" id="ex1-r4-vague" value="Vague" aria-label="Row 4: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r4-c4" data-k="ex1-t1-r4-c4" aria-label="Row 4, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">5</td><td>Select Load Game</td><td class="tk"><input type="radio" class="tick" name="ex1-r5" id="ex1-r5-clear" value="Clear" aria-label="Row 5: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r5" id="ex1-r5-vague" value="Vague" aria-label="Row 5: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r5-c4" data-k="ex1-t1-r5-c4" aria-label="Row 5, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">6</td><td>Press the button</td><td class="tk"><input type="radio" class="tick" name="ex1-r6" id="ex1-r6-clear" value="Clear" aria-label="Row 6: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r6" id="ex1-r6-vague" value="Vague" aria-label="Row 6: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r6-c4" data-k="ex1-t1-r6-c4" aria-label="Row 6, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">7</td><td>Press B to go back to the main menu</td><td class="tk"><input type="radio" class="tick" name="ex1-r7" id="ex1-r7-clear" value="Clear" aria-label="Row 7: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r7" id="ex1-r7-vague" value="Vague" aria-label="Row 7: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r7-c4" data-k="ex1-t1-r7-c4" aria-label="Row 7, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">8</td><td>Turn the music down</td><td class="tk"><input type="radio" class="tick" name="ex1-r8" id="ex1-r8-clear" value="Clear" aria-label="Row 8: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r8" id="ex1-r8-vague" value="Vague" aria-label="Row 8: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r8-c4" data-k="ex1-t1-r8-c4" aria-label="Row 8, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">9</td><td>Press Left 3 times to set Music to 4</td><td class="tk"><input type="radio" class="tick" name="ex1-r9" id="ex1-r9-clear" value="Clear" aria-label="Row 9: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r9" id="ex1-r9-vague" value="Vague" aria-label="Row 9: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r9-c4" data-k="ex1-t1-r9-c4" aria-label="Row 9, Your clear step (if it was vague)"></textarea></td></tr>
+      <tr><td class="n">10</td><td>Pick Slot 2</td><td class="tk"><input type="radio" class="tick" name="ex1-r10" id="ex1-r10-clear" value="Clear" aria-label="Row 10: Clear"></td><td class="tk"><input type="radio" class="tick" name="ex1-r10" id="ex1-r10-vague" value="Vague" aria-label="Row 10: Vague"></td><td class="write"><textarea class="f" rows="1" id="ex1-t1-r10-c4" data-k="ex1-t1-r10-c4" aria-label="Row 10, Your clear step (if it was vague)"></textarea></td></tr>
     </tbody>
   </table></div>
   <h3>Think about it</h3>
   <p>Pick one vague step. What would the player say back to you if you gave them that step?</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex1-lines1" data-k="ex1-lines1" aria-label="Pick one vague step. What would the player say back to you if you gave them that step?"></textarea>
 </section>
 
 <section class="sheet" id="ex2">
-  <div class="top"><span><b>Exercise 2</b> Tell the player</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 2</b> Tell the player</span><label class="name">Name: <input class="nm" id="ex2-name" data-k="name" autocomplete="name"></label></div>
   <h2>Tell the player what to do</h2>
   <div class="goal"><p><b>Goal: load the save in Slot 2.</b> Use Test setup A, so Slot 2 is Old Mill. The game is on the title screen.</p></div>
   <h3>Part A: write the steps</h3>
@@ -328,13 +367,13 @@ td.n{width:2.4em;text-align:center;font-weight:700}
   <div class="wrap"><table class="case">
     <thead><tr><th>#</th><th>Step</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td></td></tr><tr><td class="n">2</td><td></td></tr><tr><td class="n">3</td><td></td></tr>
-      <tr><td class="n">4</td><td></td></tr><tr><td class="n">5</td><td></td></tr><tr><td class="n">6</td><td></td></tr>
-      <tr><td class="n">7</td><td></td></tr><tr><td class="n">8</td><td></td></tr>
+      <tr><td class="n">1</td><td><textarea class="f" rows="1" id="ex2-t1-r1-c1" data-k="ex2-t1-r1-c1" aria-label="Row 1, Step"></textarea></td></tr><tr><td class="n">2</td><td><textarea class="f" rows="1" id="ex2-t1-r2-c1" data-k="ex2-t1-r2-c1" aria-label="Row 2, Step"></textarea></td></tr><tr><td class="n">3</td><td><textarea class="f" rows="1" id="ex2-t1-r3-c1" data-k="ex2-t1-r3-c1" aria-label="Row 3, Step"></textarea></td></tr>
+      <tr><td class="n">4</td><td><textarea class="f" rows="1" id="ex2-t1-r4-c1" data-k="ex2-t1-r4-c1" aria-label="Row 4, Step"></textarea></td></tr><tr><td class="n">5</td><td><textarea class="f" rows="1" id="ex2-t1-r5-c1" data-k="ex2-t1-r5-c1" aria-label="Row 5, Step"></textarea></td></tr><tr><td class="n">6</td><td><textarea class="f" rows="1" id="ex2-t1-r6-c1" data-k="ex2-t1-r6-c1" aria-label="Row 6, Step"></textarea></td></tr>
+      <tr><td class="n">7</td><td><textarea class="f" rows="1" id="ex2-t1-r7-c1" data-k="ex2-t1-r7-c1" aria-label="Row 7, Step"></textarea></td></tr><tr><td class="n">8</td><td><textarea class="f" rows="1" id="ex2-t1-r8-c1" data-k="ex2-t1-r8-c1" aria-label="Row 8, Step"></textarea></td></tr>
     </tbody>
   </table></div>
   <h3>Part B: swap and act it out</h3>
-  <p>Swap sheets with a partner. Your partner plays the player and reads your steps out loud, one at a time. You show what's on the screen, using the reference card.</p>
+  <p>Swap with a partner. Your partner plays the player and reads your steps out loud, one at a time. You show what's on the screen, using the reference card.</p>
   <div class="role">
     <p><b>If you are playing the player:</b></p>
     <ul>
@@ -344,13 +383,13 @@ td.n{width:2.4em;text-align:center;font-weight:700}
     </ul>
   </div>
   <p>Which step made the player stop and ask? What did they ask?</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex2-lines1" data-k="ex2-lines1" aria-label="Which step made the player stop and ask? What did they ask?"></textarea>
   <p>Before they started, what did the player need to know or have? A tester calls this a <b>precondition</b>.</p>
-  <div class="lines"><div></div></div>
+  <textarea class="f lined" rows="1" id="ex2-lines2" data-k="ex2-lines2" aria-label="Before they started, what did the player need to know or have? A tester calls this a precondition."></textarea>
 </section>
 
 <section class="sheet" id="ex3">
-  <div class="top"><span><b>Exercise 3</b> Put the cards in order</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 3</b> Put the cards in order</span><label class="name">Name: <input class="nm" id="ex3-name" data-k="name" autocomplete="name"></label></div>
   <h2>Put the cards in order</h2>
   <div class="goal"><p><b>Goal: turn the music down from 7 to 5, then go back to the main menu.</b> Use Test setup A. The game is on the title screen.</p></div>
   <p>These step cards are mixed up. Two of them don't belong: one is vague, and one is wrong for this goal.</p>
@@ -367,79 +406,79 @@ td.n{width:2.4em;text-align:center;font-weight:700}
   </div>
   <h3>Write the letters in order</h3>
   <ul class="slots">
-    <li><span></span>1</li><li><span></span>2</li><li><span></span>3</li><li><span></span>4</li><li><span></span>5</li><li><span></span>6</li><li><span></span>7</li>
+    <li><input class="f slot" maxlength="1" id="ex3-order1" data-k="ex3-order1" aria-label="Card 1">1</li><li><input class="f slot" maxlength="1" id="ex3-order2" data-k="ex3-order2" aria-label="Card 2">2</li><li><input class="f slot" maxlength="1" id="ex3-order3" data-k="ex3-order3" aria-label="Card 3">3</li><li><input class="f slot" maxlength="1" id="ex3-order4" data-k="ex3-order4" aria-label="Card 4">4</li><li><input class="f slot" maxlength="1" id="ex3-order5" data-k="ex3-order5" aria-label="Card 5">5</li><li><input class="f slot" maxlength="1" id="ex3-order6" data-k="ex3-order6" aria-label="Card 6">6</li><li><input class="f slot" maxlength="1" id="ex3-order7" data-k="ex3-order7" aria-label="Card 7">7</li>
   </ul>
   <h3>The two cards that don't belong</h3>
   <div class="wrap"><table>
     <thead><tr><th>Letter</th><th>Why doesn't it belong?</th></tr></thead>
-    <tbody><tr><td class="n write"></td><td></td></tr><tr><td class="n write"></td><td></td></tr></tbody>
+    <tbody><tr><td class="n"><input class="f let" maxlength="1" id="ex3-t1-r1-letter" data-k="ex3-t1-r1-letter" aria-label="Letter"></td><td><textarea class="f" rows="1" id="ex3-t1-r1-c1" data-k="ex3-t1-r1-c1" aria-label="Row 1, Why doesn&#x27;t it belong?"></textarea></td></tr><tr><td class="n"><input class="f let" maxlength="1" id="ex3-t1-r2-letter" data-k="ex3-t1-r2-letter" aria-label="Letter"></td><td><textarea class="f" rows="1" id="ex3-t1-r2-c1" data-k="ex3-t1-r2-c1" aria-label="Row 2, Why doesn&#x27;t it belong?"></textarea></td></tr></tbody>
   </table></div>
   <h3>Think about it</h3>
   <p>Could any two of your steps swap places and still work? Why, or why not?</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex3-lines1" data-k="ex3-lines1" aria-label="Could any two of your steps swap places and still work? Why, or why not?"></textarea>
 </section>
 
 <section class="sheet" id="ex4">
-  <div class="top"><span><b>Exercise 4</b> What will the game show?</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 4</b> What will the game show?</span><label class="name">Name: <input class="nm" id="ex4-name" data-k="name" autocomplete="name"></label></div>
   <h2>What will the game show?</h2>
   <p>Use the rules on the reference card. Each row starts fresh on the title screen with <b>Test setup A</b>, unless it says otherwise. Write which screen shows at the end, what's highlighted, and anything else that happens.</p>
   <div class="wrap"><table>
     <thead><tr><th>#</th><th>The player presses</th><th>Screen</th><th>Highlighted</th><th>Anything else?</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td><b>Setup C.</b> A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">2</td><td>A, then Down 6 times</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">3</td><td>A, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">4</td><td>A, Down twice, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">5</td><td>A, Down twice, A, Down twice, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">6</td><td>A, Down twice, A, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">7</td><td>A, Down twice, A, A, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">8</td><td>A, Down twice, A, A, Up, A</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">9</td><td>A, Down twice, A, B</td><td class="write"></td><td></td><td></td></tr>
-      <tr><td class="n">10</td><td>A, Down 3 times, A, Left 9 times</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">1</td><td><b>Setup C.</b> A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r1-c2" data-k="ex4-t1-r1-c2" aria-label="Row 1, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r1-c3" data-k="ex4-t1-r1-c3" aria-label="Row 1, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r1-c4" data-k="ex4-t1-r1-c4" aria-label="Row 1, Anything else?"></textarea></td></tr>
+      <tr><td class="n">2</td><td>A, then Down 6 times</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r2-c2" data-k="ex4-t1-r2-c2" aria-label="Row 2, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r2-c3" data-k="ex4-t1-r2-c3" aria-label="Row 2, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r2-c4" data-k="ex4-t1-r2-c4" aria-label="Row 2, Anything else?"></textarea></td></tr>
+      <tr><td class="n">3</td><td>A, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r3-c2" data-k="ex4-t1-r3-c2" aria-label="Row 3, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r3-c3" data-k="ex4-t1-r3-c3" aria-label="Row 3, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r3-c4" data-k="ex4-t1-r3-c4" aria-label="Row 3, Anything else?"></textarea></td></tr>
+      <tr><td class="n">4</td><td>A, Down twice, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r4-c2" data-k="ex4-t1-r4-c2" aria-label="Row 4, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r4-c3" data-k="ex4-t1-r4-c3" aria-label="Row 4, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r4-c4" data-k="ex4-t1-r4-c4" aria-label="Row 4, Anything else?"></textarea></td></tr>
+      <tr><td class="n">5</td><td>A, Down twice, A, Down twice, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r5-c2" data-k="ex4-t1-r5-c2" aria-label="Row 5, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r5-c3" data-k="ex4-t1-r5-c3" aria-label="Row 5, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r5-c4" data-k="ex4-t1-r5-c4" aria-label="Row 5, Anything else?"></textarea></td></tr>
+      <tr><td class="n">6</td><td>A, Down twice, A, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r6-c2" data-k="ex4-t1-r6-c2" aria-label="Row 6, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r6-c3" data-k="ex4-t1-r6-c3" aria-label="Row 6, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r6-c4" data-k="ex4-t1-r6-c4" aria-label="Row 6, Anything else?"></textarea></td></tr>
+      <tr><td class="n">7</td><td>A, Down twice, A, A, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r7-c2" data-k="ex4-t1-r7-c2" aria-label="Row 7, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r7-c3" data-k="ex4-t1-r7-c3" aria-label="Row 7, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r7-c4" data-k="ex4-t1-r7-c4" aria-label="Row 7, Anything else?"></textarea></td></tr>
+      <tr><td class="n">8</td><td>A, Down twice, A, A, Up, A</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r8-c2" data-k="ex4-t1-r8-c2" aria-label="Row 8, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r8-c3" data-k="ex4-t1-r8-c3" aria-label="Row 8, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r8-c4" data-k="ex4-t1-r8-c4" aria-label="Row 8, Anything else?"></textarea></td></tr>
+      <tr><td class="n">9</td><td>A, Down twice, A, B</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r9-c2" data-k="ex4-t1-r9-c2" aria-label="Row 9, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r9-c3" data-k="ex4-t1-r9-c3" aria-label="Row 9, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r9-c4" data-k="ex4-t1-r9-c4" aria-label="Row 9, Anything else?"></textarea></td></tr>
+      <tr><td class="n">10</td><td>A, Down 3 times, A, Left 9 times</td><td class="write"><textarea class="f" rows="1" id="ex4-t1-r10-c2" data-k="ex4-t1-r10-c2" aria-label="Row 10, Screen"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r10-c3" data-k="ex4-t1-r10-c3" aria-label="Row 10, Highlighted"></textarea></td><td><textarea class="f" rows="1" id="ex4-t1-r10-c4" data-k="ex4-t1-r10-c4" aria-label="Row 10, Anything else?"></textarea></td></tr>
     </tbody>
   </table></div>
   <p class="foot">Tip: write the rule number next to your answer. It shows how you worked it out.</p>
 </section>
 
 <section class="sheet" id="ex5">
-  <div class="top"><span><b>Exercise 5</b> Write a test case</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 5</b> Write a test case</span><label class="name">Name: <input class="nm" id="ex5-name" data-k="name" autocomplete="name"></label></div>
   <h2>Write a test case</h2>
   <div class="goal"><p><b>Test idea: start a new game, but say No when it warns it will delete the save in Slot 2. Then check that Slot 2's save is still there.</b></p></div>
   <p>A test case has a title, preconditions, steps with the expected result for each one, and a final expected result. Write each expected result as something a tester can check by looking, like which screen shows and what's highlighted.</p>
   <h3>Title</h3>
-  <div class="lines"><div></div></div>
+  <textarea class="f lined" rows="1" id="ex5-lines1" data-k="ex5-lines1" aria-label="Title"></textarea>
   <h3>Preconditions</h3>
   <p class="tip">What must be true before the first step? Which test setup do you need, and why? Hint: read rule 11.</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex5-lines2" data-k="ex5-lines2" aria-label="What must be true before the first step? Which test setup do you need, and why? Hint: read rule 11."></textarea>
   <h3>Steps</h3>
   <div class="wrap"><table class="case">
     <thead><tr><th>#</th><th>Step</th><th>Expected result</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td></td><td></td></tr><tr><td class="n">2</td><td></td><td></td></tr><tr><td class="n">3</td><td></td><td></td></tr>
-      <tr><td class="n">4</td><td></td><td></td></tr><tr><td class="n">5</td><td></td><td></td></tr><tr><td class="n">6</td><td></td><td></td></tr>
-      <tr><td class="n">7</td><td></td><td></td></tr><tr><td class="n">8</td><td></td><td></td></tr><tr><td class="n">9</td><td></td><td></td></tr>
+      <tr><td class="n">1</td><td><textarea class="f" rows="1" id="ex5-t1-r1-c1" data-k="ex5-t1-r1-c1" aria-label="Row 1, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r1-c2" data-k="ex5-t1-r1-c2" aria-label="Row 1, Expected result"></textarea></td></tr><tr><td class="n">2</td><td><textarea class="f" rows="1" id="ex5-t1-r2-c1" data-k="ex5-t1-r2-c1" aria-label="Row 2, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r2-c2" data-k="ex5-t1-r2-c2" aria-label="Row 2, Expected result"></textarea></td></tr><tr><td class="n">3</td><td><textarea class="f" rows="1" id="ex5-t1-r3-c1" data-k="ex5-t1-r3-c1" aria-label="Row 3, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r3-c2" data-k="ex5-t1-r3-c2" aria-label="Row 3, Expected result"></textarea></td></tr>
+      <tr><td class="n">4</td><td><textarea class="f" rows="1" id="ex5-t1-r4-c1" data-k="ex5-t1-r4-c1" aria-label="Row 4, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r4-c2" data-k="ex5-t1-r4-c2" aria-label="Row 4, Expected result"></textarea></td></tr><tr><td class="n">5</td><td><textarea class="f" rows="1" id="ex5-t1-r5-c1" data-k="ex5-t1-r5-c1" aria-label="Row 5, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r5-c2" data-k="ex5-t1-r5-c2" aria-label="Row 5, Expected result"></textarea></td></tr><tr><td class="n">6</td><td><textarea class="f" rows="1" id="ex5-t1-r6-c1" data-k="ex5-t1-r6-c1" aria-label="Row 6, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r6-c2" data-k="ex5-t1-r6-c2" aria-label="Row 6, Expected result"></textarea></td></tr>
+      <tr><td class="n">7</td><td><textarea class="f" rows="1" id="ex5-t1-r7-c1" data-k="ex5-t1-r7-c1" aria-label="Row 7, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r7-c2" data-k="ex5-t1-r7-c2" aria-label="Row 7, Expected result"></textarea></td></tr><tr><td class="n">8</td><td><textarea class="f" rows="1" id="ex5-t1-r8-c1" data-k="ex5-t1-r8-c1" aria-label="Row 8, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r8-c2" data-k="ex5-t1-r8-c2" aria-label="Row 8, Expected result"></textarea></td></tr><tr><td class="n">9</td><td><textarea class="f" rows="1" id="ex5-t1-r9-c1" data-k="ex5-t1-r9-c1" aria-label="Row 9, Step"></textarea></td><td><textarea class="f" rows="1" id="ex5-t1-r9-c2" data-k="ex5-t1-r9-c2" aria-label="Row 9, Expected result"></textarea></td></tr>
     </tbody>
   </table></div>
   <h3>Final expected result</h3>
   <p class="tip">After the last step, what should the tester see on the screen?</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex5-lines3" data-k="ex5-lines3" aria-label="After the last step, what should the tester see on the screen?"></textarea>
 </section>
 
 <section class="sheet" id="ex6">
-  <div class="top"><span><b>Exercise 6</b> Pass or fail?</span><span class="name">Name:</span></div>
+  <div class="top"><span><b>Exercise 6</b> Pass or fail?</span><label class="name">Name: <input class="nm" id="ex6-name" data-k="name" autocomplete="name"></label></div>
   <h2>Pass or fail?</h2>
-  <p>A tester ran two test cases on new builds of the game. Compare the <b>expected</b> result with the <b>actual</b> result. Write <b>P</b> for pass or <b>F</b> for fail. A build might have a bug, or it might not.</p>
+  <p>A tester ran two test cases on new builds of the game. Compare the <b>expected</b> result with the <b>actual</b> result. Circle or click <b>P</b> for pass or <b>F</b> for fail. A build might have a bug, or it might not.</p>
   <h3>Run A: check the save slots, on Build 3</h3>
   <p class="tip">Preconditions: Test setup B (three saves). The game is on the title screen.</p>
   <div class="wrap"><table>
     <thead><tr><th>#</th><th>Step</th><th>Expected</th><th>Actual</th><th class="pf">P or F</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
-      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td></td></tr>
-      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td></td></tr>
-      <tr><td class="n">4</td><td>Look at Slot 1</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td></td></tr>
-      <tr><td class="n">5</td><td>Look at Slot 2</td><td>Old Mill, 3:42, 05/12/2026</td><td>Old Mill, 6:08, 05/12/2026</td><td></td></tr>
-      <tr><td class="n">6</td><td>Look at Slot 3</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td></td></tr>
+      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r1" id="ex6-t1-r1-p" value="P" aria-label="Row 1: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r1" id="ex6-t1-r1-f" value="F" aria-label="Row 1: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r2" id="ex6-t1-r2-p" value="P" aria-label="Row 2: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r2" id="ex6-t1-r2-f" value="F" aria-label="Row 2: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r3" id="ex6-t1-r3-p" value="P" aria-label="Row 3: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r3" id="ex6-t1-r3-f" value="F" aria-label="Row 3: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">4</td><td>Look at Slot 1</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r4" id="ex6-t1-r4-p" value="P" aria-label="Row 4: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r4" id="ex6-t1-r4-f" value="F" aria-label="Row 4: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">5</td><td>Look at Slot 2</td><td>Old Mill, 3:42, 05/12/2026</td><td>Old Mill, 6:08, 05/12/2026</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r5" id="ex6-t1-r5-p" value="P" aria-label="Row 5: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r5" id="ex6-t1-r5-f" value="F" aria-label="Row 5: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">6</td><td>Look at Slot 3</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t1-r6" id="ex6-t1-r6-p" value="P" aria-label="Row 6: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t1-r6" id="ex6-t1-r6-f" value="F" aria-label="Row 6: fail"><span>F</span></label></td></tr>
     </tbody>
   </table></div>
   <h3 class="newpage">Run B: back out of Load Game, then open Settings, on Build 5</h3>
@@ -447,21 +486,129 @@ td.n{width:2.4em;text-align:center;font-weight:700}
   <div class="wrap"><table>
     <thead><tr><th>#</th><th>Step</th><th>Expected</th><th>Actual</th><th class="pf">P or F</th></tr></thead>
     <tbody>
-      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
-      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td></td></tr>
-      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td></td></tr>
-      <tr><td class="n">4</td><td>Press B</td><td>Main menu, Load Game highlighted</td><td>Title screen, <span class="scr">Press A to start</span></td><td></td></tr>
-      <tr><td class="n">5</td><td>Press Down</td><td>Settings highlighted</td><td>Title screen, nothing changes</td><td></td></tr>
-      <tr><td class="n">6</td><td>Press A</td><td>Settings screen, Music highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
-      <tr><td class="n">7</td><td>Look at the Music bar</td><td>Music shows 7</td><td>"I'm on the main menu. There's no Music bar."</td><td></td></tr>
+      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r1" id="ex6-t2-r1-p" value="P" aria-label="Row 1: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r1" id="ex6-t2-r1-f" value="F" aria-label="Row 1: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r2" id="ex6-t2-r2-p" value="P" aria-label="Row 2: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r2" id="ex6-t2-r2-f" value="F" aria-label="Row 2: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r3" id="ex6-t2-r3-p" value="P" aria-label="Row 3: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r3" id="ex6-t2-r3-f" value="F" aria-label="Row 3: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">4</td><td>Press B</td><td>Main menu, Load Game highlighted</td><td>Title screen, <span class="scr">Press A to start</span></td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r4" id="ex6-t2-r4-p" value="P" aria-label="Row 4: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r4" id="ex6-t2-r4-f" value="F" aria-label="Row 4: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">5</td><td>Press Down</td><td>Settings highlighted</td><td>Title screen, nothing changes</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r5" id="ex6-t2-r5-p" value="P" aria-label="Row 5: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r5" id="ex6-t2-r5-f" value="F" aria-label="Row 5: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">6</td><td>Press A</td><td>Settings screen, Music highlighted</td><td>Main menu, Continue highlighted</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r6" id="ex6-t2-r6-p" value="P" aria-label="Row 6: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r6" id="ex6-t2-r6-f" value="F" aria-label="Row 6: fail"><span>F</span></label></td></tr>
+      <tr><td class="n">7</td><td>Look at the Music bar</td><td>Music shows 7</td><td>"I'm on the main menu. There's no Music bar."</td><td class="pfc"><label class="pfo"><input type="radio" name="ex6-t2-r7" id="ex6-t2-r7-p" value="P" aria-label="Row 7: pass"><span>P</span></label><label class="pfo"><input type="radio" name="ex6-t2-r7" id="ex6-t2-r7-f" value="F" aria-label="Row 7: fail"><span>F</span></label></td></tr>
     </tbody>
   </table></div>
   <h3>Think about it</h3>
   <p>In Run B, several steps fail. Which step is the real bug, and why do the steps after it fail too?</p>
-  <div class="lines"><div></div><div></div></div>
+  <textarea class="f lined" rows="2" id="ex6-lines1" data-k="ex6-lines1" aria-label="In Run B, several steps fail. Which step is the real bug, and why do the steps after it fail too?"></textarea>
 </section>
 
 
 </main>
+<script>
+{
+const KEY = 'lantern-hollow-worksheets-v1';
+const statusEl = document.getElementById('status');
+const fields = () => [...document.querySelectorAll('[data-k]')];
+const radios = () => [...document.querySelectorAll('main input[type=radio]')];
+let dl = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+
+function grow(el) {
+  if (el.tagName !== 'TEXTAREA') return;
+  el.style.height = '';
+  if (el.scrollHeight > el.clientHeight + 2) el.style.height = el.scrollHeight + 'px';
+}
+function collect() {
+  const data = {};
+  for (const el of fields()) if (el.value) data[el.dataset.k] = el.value;
+  for (const r of radios()) if (r.checked) data['radio:' + r.name] = r.value;
+  return data;
+}
+function apply(data) {
+  for (const el of fields()) { el.value = data[el.dataset.k] || ''; grow(el); }
+  for (const r of radios()) r.checked = data['radio:' + r.name] === r.value;
+}
+function say(t) { statusEl.textContent = t; }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(collect())); say('Saved on this computer.'); }
+  catch (e) { say('Your answers can\'t be saved on this computer. Export them before you close this page.'); }
+}
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+const hot = window.claude && window.claude.hot;
+if (hot && hot.data) saved = Object.assign(saved, hot.data);
+if (hot && hot.snapshot) hot.snapshot(() => collect());
+apply(saved);
+
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!el.matches || !el.matches('[data-k], input[type=radio]')) return;
+  if (el.dataset.k === 'name') for (const n of document.querySelectorAll('.nm')) if (n !== el) n.value = el.value;
+  if (el.matches('.slot, .let')) el.value = el.value.toUpperCase();
+  grow(el);
+  save();
+});
+document.addEventListener('change', e => { if (e.target.type === 'radio') save(); });
+window.addEventListener('resize', () => fields().forEach(grow));
+
+const acts = document.getElementById('acts'), sure = document.getElementById('sure');
+document.getElementById('clr').onclick = () => { acts.hidden = true; sure.hidden = false; document.getElementById('no').focus(); };
+document.getElementById('no').onclick = () => { sure.hidden = true; acts.hidden = false; };
+document.getElementById('yes').onclick = () => {
+  apply({});
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  sure.hidden = true; acts.hidden = false;
+  say('All answers deleted. You can start again.');
+};
+
+function esc(t) { return t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function buildExport(name, when) {
+  const root = document.documentElement.cloneNode(true);
+  const live = [...document.querySelectorAll('main textarea, main input')];
+  const copy = [...root.querySelectorAll('main textarea, main input')];
+  live.forEach((el, i) => {
+    const c = copy[i];
+    if (el.type === 'radio') {
+      if (el.checked) c.setAttribute('checked', ''); else c.removeAttribute('checked');
+      c.setAttribute('tabindex', '-1');
+      return;
+    }
+    const d = root.ownerDocument.createElement('div');
+    d.className = el.className + ' ans';
+    d.textContent = el.value;
+    if (el.classList.contains('lined')) d.style.minHeight = 'calc(var(--lh) * ' + el.rows + ')';
+    if (el.classList.contains('nm')) { const s = root.ownerDocument.createElement('span'); s.className = 'ans'; s.style.color = 'var(--pen)'; s.textContent = el.value; c.replaceWith(s); return; }
+    c.replaceWith(d);
+  });
+  root.querySelectorAll('script, #bar').forEach(n => n.remove());
+  root.classList.add('done');
+  root.querySelector('title').textContent = 'Lantern Hollow worksheets: ' + name;
+  const note = root.ownerDocument.createElement('div');
+  note.className = 'done-note';
+  note.innerHTML = '<b>Completed by ' + esc(name) + '</b>. Exported ' + esc(when) + '.';
+  root.querySelector('main').prepend(note);
+  root.querySelector('.cover p').textContent = 'These are ' + name + '\'s answers. They can\'t be changed in this file. Print it, or save it as a PDF, to mark it.';
+  return '<!DOCTYPE html>\n' + root.outerHTML;
+}
+document.getElementById('exp').onclick = async () => {
+  const nm = document.querySelector('.nm');
+  const name = nm.value.trim();
+  if (!name) { say('Type your name on any sheet first, then press Export again.'); nm.scrollIntoView({ block: 'center' }); nm.focus(); return; }
+  const now = new Date();
+  const when = now.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) + ' at ' + now.toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' });
+  const html = buildExport(name, when);
+  const filename = 'Lantern Hollow worksheets - ' + name.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.html';
+  if (dl) {
+    try { await dl.save({ filename, data: html }); say('Exported. Hand in the file called "' + filename + '".'); }
+    catch (e) { say(e && e.code === 'declined' ? 'Export cancelled. Your answers are still here.' : 'This page can\'t save files here. Open the worksheets file on a computer to export.'); }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say('Exported. Look in your Downloads folder for "' + filename + '" and hand it in.');
+};
+}
+</script>
 </body>
 </html>
