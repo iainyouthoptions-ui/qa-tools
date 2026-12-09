@@ -1,0 +1,12 @@
+# Lantern Hollow worksheets: a static page on its own Netlify site,
+# separate from the QA tools site at the repo root. Deployed by hand from this folder.
+# site/ is built by build-site.mjs and holds the learner files only, never the answer key.
+[build]
+  publish = "site"
+  command = "node build-site.mjs"
+
+# Training material: keep it out of search results.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
