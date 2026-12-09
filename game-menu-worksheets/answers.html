@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Menu Answer Key</title>
+<meta name="claude:search" content="Answer key for printable game menu worksheets used to train games testers, built around the menus of a made-up game called Lantern Hollow. It lists the clear and vague steps, the right card order, which screen and highlight show, a model test case, and pass and fail marks for two test runs, with the rule behind each answer and marking notes for trainers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: plain, friendly, steady. Clear answers with the reason beside each.
+   IDEA the trainer's copy of the Lantern Hollow workbook: hollow-green cover, lantern-gold screen text.
+   PICTURE none needed: the answer tables are the content; screen text set as small game chips.
+   COLOUR hollow green #1d5c48, deep moss #12302a for screen text, lantern gold #ffd166, white paper.
+   TYPE Atkinson Hyperlegible throughout; Fredoka for anything the game shows on screen.
+   LAYOUT one sheet per exercise, A4 when printed; on screen, paper sheets on a desk, one column. */
+:root{color-scheme:light dark;--desk:light-dark(#e3e8e4,#141a17);--ink:#18201c;--paper:#fff;--green:#1d5c48;--char:#22302b;--soft:#4f5a55;--line:#86908b;--tag:#eef3ef;--moss:#12302a;--gold:#ffd166}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+.cover{background:var(--green);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.cover>div{max-width:860px;margin:0 auto}
+.cover h1{margin:0 0 10px;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.cover p{margin:0;max-width:62ch;font-size:19px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.toc a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(20px,4vw,44px);margin:0 0 28px;box-shadow:0 1px 3px #0003}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px solid var(--green);padding-bottom:8px;margin-bottom:18px;font-size:16px;color:var(--soft);flex-wrap:wrap}
+.top b{color:var(--green)}
+h2{margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-.01em}
+h3{margin:22px 0 6px;font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--char);color:#fff;font-weight:700;border-color:var(--char)}
+.wrap{overflow-x:auto}
+.scr{font-family:Fredoka,"Trebuchet MS",sans-serif;background:var(--moss);color:var(--gold);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.rules{padding-left:1.5em;margin:6px 0 0}
+.rules li{margin-bottom:4px}
+.big{font-size:24px}
+.tip{font-size:16px;color:var(--soft)}
+td.n{width:2.4em;text-align:center;font-weight:700}
+td.r{white-space:nowrap}
+.foot{font-size:15px;color:var(--soft);margin-top:18px}
+@media(max-width:600px){body{font-size:17px}table{font-size:15px}th,td{padding:6px}h2{font-size:28px}.sheet{padding:18px 14px}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  .cover{display:none}
+  main{padding:0;max-width:none}
+  .sheet{box-shadow:none;border-radius:0;padding:0;margin:0;break-before:page}
+  .sheet.first{break-before:auto}
+  th,.scr{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table{break-inside:avoid}
+  tr{break-inside:avoid}
+  h2{font-size:26px}
+  h3{margin:12px 0 4px;font-size:18px}
+  p{margin:0 0 8px}
+  th,td{padding:5px 8px}
+  .top{margin-bottom:10px}
+  .rules li{margin-bottom:1px}
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div>
+    <h1>Lantern Hollow menu worksheets: answer key</h1>
+    <p>For trainers. Keep this away from learners until they've had a go. Every answer comes from the menu rules on the reference card, and was checked against a small model of those rules.</p>
+    <ul class="toc">
+      <li><a href="#ex1">1. Clear or vague?</a></li>
+      <li><a href="#ex2">2. Tell the player</a></li>
+      <li><a href="#ex3">3. Cards in order</a></li>
+      <li><a href="#ex4">4. Screen predictions</a></li>
+      <li><a href="#ex5">5. Test case</a></li>
+      <li><a href="#ex6">6. Pass or fail</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+
+<section class="sheet first" id="ex1">
+  <div class="top"><span><b>Answers</b> Exercise 1: Clear or vague?</span></div>
+  <h2>Clear or vague?</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>Step</th><th>Answer</th><th>What the player says, and a clear version</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Load the game</td><td><b>Vague</b></td><td>"Which save? What do I press?" Clear: write the presses, like <i>Press Down twice</i>, then <i>Press A</i></td></tr>
+      <tr><td class="n">2</td><td>Press A</td><td>Clear</td><td>One button, pressed once.</td></tr>
+      <tr><td class="n">3</td><td>Go to Settings</td><td><b>Vague</b></td><td>"How do I go there?" Clear: <i>Press Down 3 times to highlight Settings</i></td></tr>
+      <tr><td class="n">4</td><td>Press Down twice</td><td>Clear</td><td>One button, and how many times.</td></tr>
+      <tr><td class="n">5</td><td>Select Load Game</td><td><b>Vague</b></td><td>"There's no Select button. What do I press?" Clear: <i>Press Down twice</i>, then <i>Press A</i></td></tr>
+      <tr><td class="n">6</td><td>Press the button</td><td><b>Vague</b></td><td>"There are six buttons. Which one?" Clear: name it, like <i>Press A</i></td></tr>
+      <tr><td class="n">7</td><td>Press B to go back to the main menu</td><td>Clear</td><td>Names the button and what should happen.</td></tr>
+      <tr><td class="n">8</td><td>Turn the music down</td><td><b>Vague</b></td><td>"How? And how far?" Clear: <i>Press Left twice to set Music to 5</i></td></tr>
+      <tr><td class="n">9</td><td>Press Left 3 times to set Music to 4</td><td>Clear</td><td>One button, how many times, and the result to check.</td></tr>
+      <tr><td class="n">10</td><td>Pick Slot 2</td><td><b>Vague</b></td><td>"How do I pick it?" Clear: <i>Press Down once to highlight Slot 2</i>, then <i>Press A</i></td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Step 5 catches many learners, because "select" is how people talk about menus. The player can't press "select". Also accept rewrites that split one vague step into two clear ones.</p>
+</section>
+
+<section class="sheet" id="ex2">
+  <div class="top"><span><b>Answers</b> Exercise 2: Tell the player</span></div>
+  <h2>Tell the player what to do</h2>
+  <h3>One good set of steps</h3>
+  <ol class="rules">
+    <li>Press A <span class="tip">(main menu, Continue highlighted: rule 1)</span></li>
+    <li>Press Down twice <span class="tip">(Load Game highlighted: rule 3)</span></li>
+    <li>Press A <span class="tip">(Load Game screen, Slot 1 highlighted: rule 4)</span></li>
+    <li>Press Down <span class="tip">(Slot 2 highlighted: rule 3)</span></li>
+    <li>Press A <span class="tip">(<span class="scr">Load this save?</span>, No highlighted: rule 6)</span></li>
+    <li>Press Up <span class="tip">(Yes highlighted: rule 3)</span></li>
+    <li>Press A <span class="tip">(the game starts in Old Mill: rule 7)</span></li>
+  </ol>
+  <h3>Also fine</h3>
+  <ul class="rules">
+    <li>Press Down written as two steps, one press each.</li>
+    <li>Adding check steps, like <i>Check Slot 2 is highlighted</i>. They're good testing habits.</li>
+    <li><b>Press A, then Press A</b> also works in setup A, because Continue loads the newest save, and that's Slot 2 (rule 2). Accept it, but ask: does it test loading Slot 2, or does it test Continue? It would load a different save if Slot 1 were newer.</li>
+  </ul>
+  <h3>What to look for</h3>
+  <ul class="rules">
+    <li><b>Missing Press Up.</b> Most learners press A on the confirmation box straight away. No is highlighted first (rule 6), so A goes back to the slot list and nothing loads. In the role play, show this.</li>
+    <li><b>Precondition:</b> Test setup A, so Slot 2 holds Old Mill, and the game is on the title screen.</li>
+    <li><b>In the role play</b>, the person playing the player should stop at any step that doesn't name a button, or says "select", "go to" or "pick".</li>
+  </ul>
+</section>
+
+<section class="sheet" id="ex3">
+  <div class="top"><span><b>Answers</b> Exercise 3: Cards in order</span></div>
+  <h2>Put the cards in order</h2>
+  <h3>Order</h3>
+  <p class="big"><b>G, D, A, I, E, C, H</b></p>
+  <ol class="rules">
+    <li>G: Press A to open the main menu <span class="tip">(Continue highlighted)</span></li>
+    <li>D: Press Down 3 times to highlight Settings</li>
+    <li>A: Press A to open Settings <span class="tip">(Music highlighted, at 7)</span></li>
+    <li>I: Press Left twice to set Music to 5</li>
+    <li>E: Check the Music bar shows 5</li>
+    <li>C: Press B to go back to the main menu</li>
+    <li>H: Check Settings is highlighted <span class="tip">(rule 9: B lands on the option you came from)</span></li>
+  </ol>
+  <h3>Cards that don't belong</h3>
+  <ul class="rules">
+    <li><b>B, Turn the music down:</b> vague. Which button, and how far?</li>
+    <li><b>F, Press Right twice:</b> Right turns the music up, to 9, not down to 5.</li>
+  </ul>
+  <h3>Swaps that still work</h3>
+  <ul class="rules">
+    <li><b>None.</b> Every press depends on where the highlight is after the one before. Checking the Music bar after pressing B fails, because the bar isn't on the main menu.</li>
+    <li>Teaching point: in menus, order nearly always matters. That's why test steps are numbered.</li>
+    <li>Preconditions matter too. In setup C, Continue is greyed, so the highlight starts on New Game. Down 3 times then reaches Quit, and A closes the game.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="ex4">
+  <div class="top"><span><b>Answers</b> Exercise 4: Screen predictions</span></div>
+  <h2>What will the game show?</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>The player presses</th><th>Screen</th><th>Highlighted</th><th>Anything else</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>Setup C.</b> A</td><td>Main menu</td><td>New Game</td><td>Continue is greyed out</td><td class="r">1, 2</td></tr>
+      <tr><td class="n">2</td><td>A, then Down 6 times</td><td>Main menu</td><td>Quit</td><td>Stops at the bottom, no wrap</td><td class="r">3</td></tr>
+      <tr><td class="n">3</td><td>A, A</td><td>The game</td><td>None</td><td>Starts in Old Mill. Slot 2 is the newest save</td><td class="r">2</td></tr>
+      <tr><td class="n">4</td><td>A, Down twice, A</td><td>Load Game</td><td>Slot 1</td><td>Slot 3 shows <span class="scr">Empty</span></td><td class="r">4, 5</td></tr>
+      <tr><td class="n">5</td><td>A, Down twice, A, Down twice, A</td><td>Load Game</td><td>Slot 3</td><td><span class="scr">No save data</span>, nothing loads</td><td class="r">3, 8</td></tr>
+      <tr><td class="n">6</td><td>A, Down twice, A, A</td><td><span class="scr">Load this save?</span></td><td>No</td><td>Asking about Slot 1</td><td class="r">6</td></tr>
+      <tr><td class="n">7</td><td>A, Down twice, A, A, A</td><td>Load Game</td><td>Slot 1</td><td>Nothing loads</td><td class="r">6, 7</td></tr>
+      <tr><td class="n">8</td><td>A, Down twice, A, A, Up, A</td><td>The game</td><td>None</td><td>Starts in Mossy Bridge</td><td class="r">6, 7</td></tr>
+      <tr><td class="n">9</td><td>A, Down twice, A, B</td><td>Main menu</td><td>Load Game</td><td>Back one screen</td><td class="r">9</td></tr>
+      <tr><td class="n">10</td><td>A, Down 3 times, A, Left 9 times</td><td>Settings</td><td>Music</td><td>Music shows 0. It stops at 0</td><td class="r">10</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Rows 5 and 7 are the ones people most often get wrong. In row 5, empty slots aren't greyed, so the highlight reaches Slot 3. In row 7, the second A lands on No. They're also the kind of edge case a tester should try.</p>
+</section>
+
+<section class="sheet" id="ex5">
+  <div class="top"><span><b>Answers</b> Exercise 5: Test case</span></div>
+  <h2>Write a test case</h2>
+  <p><b>Title:</b> Saying No to the New Game delete warning keeps the save in Slot 2</p>
+  <p><b>Preconditions:</b> Test setup B: all three slots full, and Slot 2 shows Old Mill, 3:42, 05/12/2026. The game is on the title screen.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>Step</th><th>Expected result</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td></tr>
+      <tr><td class="n">2</td><td>Press Down</td><td>New Game highlighted</td></tr>
+      <tr><td class="n">3</td><td>Press A</td><td><span class="scr">Choose a slot</span>, Slot 1 highlighted</td></tr>
+      <tr><td class="n">4</td><td>Press Down</td><td>Slot 2 highlighted</td></tr>
+      <tr><td class="n">5</td><td>Press A</td><td><span class="scr">This will delete the save in Slot 2</span>, No highlighted</td></tr>
+      <tr><td class="n">6</td><td>Press A</td><td>Back to Choose a slot, Slot 2 highlighted</td></tr>
+      <tr><td class="n">7</td><td>Press B</td><td>Main menu, New Game highlighted</td></tr>
+      <tr><td class="n">8</td><td>Press Down</td><td>Load Game highlighted</td></tr>
+      <tr><td class="n">9</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Final expected result:</b> Slot 2 still shows Old Mill, 3:42, 05/12/2026. No new game has started.</p>
+  <h3>Marking guide</h3>
+  <ul class="rules">
+    <li><b>Preconditions name setup B</b>, or say all three slots are full. With an empty slot, New Game starts straight away in that slot (rule 11) and the warning never shows. "Has some saves" isn't enough.</li>
+    <li>Preconditions say what Slot 2 shows before the test. Without it, the tester can't tell if it changed.</li>
+    <li>Every step names one button and how many times. Step 6 is A on No: accept B instead, which also goes back (rule 9).</li>
+    <li>Expected results can be checked by looking: which screen, what's highlighted, what a slot shows. "It works" can't be checked.</li>
+    <li>The case ends by checking Slot 2 on the Load Game screen.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="ex6">
+  <div class="top"><span><b>Answers</b> Exercise 6: Pass or fail</span></div>
+  <h2>Pass or fail?</h2>
+  <h3>Run A, Build 3</h3>
+  <p class="big"><b>P, P, P, P, F, P</b></p>
+  <ul class="rules">
+    <li><b>Step 5 fails.</b> Slot 2 should show 3:42 (setup B). It shows 6:08, which is Slot 3's play time. The area and date are right.</li>
+    <li>Step 6 passes. Slot 3 is fine: the bug only changes what Slot 2 shows.</li>
+    <li>Build 3's bug: Slot 2 shows Slot 3's play time. Teaching point: a single wrong number is still a bug. Check every part of the expected result.</li>
+  </ul>
+  <h3>Run B, Build 5</h3>
+  <p class="big"><b>P, P, P, F, F, F, F</b></p>
+  <ul class="rules">
+    <li><b>Step 4 is the real bug.</b> B should go back one screen, to the main menu with Load Game highlighted (rule 9). It went to the title screen.</li>
+    <li><b>Steps 5 to 7 fail because of step 4.</b> On the title screen, Down does nothing. A then opens the main menu with Continue highlighted, so Settings never opens and there's no Music bar to look at.</li>
+    <li>Teaching point: report the <b>first</b> thing that went wrong. Later failures are often knock-on effects.</li>
+  </ul>
+</section>
+
+
+</main>
+</body>
+</html>
