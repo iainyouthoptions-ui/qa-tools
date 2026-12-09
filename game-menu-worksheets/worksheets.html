@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Menu Worksheets</title>
+<meta name="claude:search" content="Printable worksheets for trainee games testers, built around the main menu and load and save screens of a made-up game called Lantern Hollow. Learners spot vague steps, write and order button-press steps, predict which screen and highlight they will see, write a test case and mark pass or fail from run results. Also a test case writing workbook and QA training handout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: plain, friendly, steady. Big text, lots of room to write.
+   IDEA a printed trainee workbook from the game's studio: hollow-green cover, lantern-gold highlights, paper sheets.
+   PICTURE six mock-up menu screens of Lantern Hollow on the reference card, with their parts named.
+   COLOUR hollow green #1d5c48, deep moss #12302a for screens, lantern gold #ffd166 for the highlight, white paper.
+   TYPE Atkinson Hyperlegible throughout; Fredoka for anything the game shows on screen.
+   LAYOUT one sheet per exercise, A4 when printed; on screen, paper sheets on a desk, one column, stacking cleanly on a phone. */
+:root{color-scheme:light dark;--desk:light-dark(#e3e8e4,#141a17);--ink:#18201c;--paper:#fff;--green:#1d5c48;--char:#22302b;--soft:#4f5a55;--line:#86908b;--tag:#eef3ef;--moss:#12302a;--gold:#ffd166;--cream:#f4ecd2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:18px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+.cover{background:var(--green);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px)}
+.cover>div{max-width:860px;margin:0 auto}
+.cover h1{margin:0 0 10px;font-size:clamp(34px,5vw,48px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.cover p{margin:0;max-width:62ch;font-size:19px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding:0;list-style:none}
+.toc a{display:inline-block;padding:6px 12px;border-radius:6px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px}
+.toc a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 64px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(20px,4vw,44px);margin:0 0 28px;box-shadow:0 1px 3px #0003}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:3px solid var(--green);padding-bottom:8px;margin-bottom:18px;font-size:16px;color:var(--soft);flex-wrap:wrap}
+.top b{color:var(--green)}
+.name{flex:1 1 220px;max-width:320px;border-bottom:1.5px solid var(--line);height:1.4em;text-align:left}
+h2{margin:0 0 6px;font-size:32px;line-height:1.1;letter-spacing:-.01em}
+h3{margin:22px 0 6px;font-size:21px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+.goal{background:var(--tag);border-left:6px solid var(--green);padding:12px 16px;margin:12px 0 16px;border-radius:0 6px 6px 0}
+.goal p{margin:0}
+.know{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;padding:0;list-style:none}
+.know li{padding:4px 12px;border:2px solid var(--char);border-radius:20px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--char);color:#fff;font-weight:700;border-color:var(--char)}
+.wrap{overflow-x:auto}
+.scr{font-family:Fredoka,"Trebuchet MS",sans-serif;background:var(--moss);color:var(--gold);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.box{display:inline-block;width:22px;height:22px;border:2px solid var(--char);border-radius:4px;vertical-align:-5px;margin-right:6px}
+.write{height:46px}
+.lines{margin:6px 0 14px}
+.lines div{border-bottom:1.5px solid var(--line);height:42px}
+.rules{padding-left:1.5em;margin:6px 0 0}
+.rules li{margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0 18px}
+.card{display:flex;gap:12px;align-items:center;padding:10px 14px;border:2px dashed var(--line);border-radius:8px}
+.card b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:var(--char);color:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px;padding:0;list-style:none}
+.slots li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:var(--soft)}
+.slots span{display:block;width:56px;height:56px;border:2px solid var(--char);border-radius:8px}
+.role{background:#fbf1d4;border-radius:8px;padding:12px 16px;margin:12px 0}
+.role p{margin:0 0 6px}
+.role ul{margin:0;padding-left:1.2em}
+.pf{white-space:nowrap}
+.tip{font-size:16px;color:var(--soft)}
+td.n{width:2.4em;text-align:center;font-weight:700}
+.case td{height:48px}
+.foot{font-size:15px;color:var(--soft);margin-top:18px}
+/* reference card: menu screens */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:10px 0 12px}
+.shot{margin:0;container-type:inline-size}
+.shot figcaption{font-size:16px;margin-top:4px}
+.shot figcaption b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;margin-right:6px}
+.scrn{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;font-family:Fredoka,"Trebuchet MS",sans-serif;color:var(--cream);font-size:4.4cqw;line-height:1.2;padding:5cqw 6cqw;
+  background:radial-gradient(circle at 90% 12%,#ffe08a 0 1.5px,transparent 2.5px),radial-gradient(circle at 83% 18%,#ffe08a 0 1.5px,transparent 2.5px),radial-gradient(circle at 74% 40%,#ffe08acc 0 1px,transparent 2px),radial-gradient(circle at 92% 58%,#ffe08acc 0 1px,transparent 2px),radial-gradient(ellipse at 78% 30%,#3f7a5c88,transparent 55%),linear-gradient(#1b4538,#0d241d)}
+.scrn>*{position:relative}
+.scrn>.hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:30%}
+.scrn .hd{font-weight:600;color:var(--gold);font-size:4.8cqw;margin-bottom:2.4cqw}
+.mi{display:block;width:fit-content;font-size:5cqw;padding:.2cqw 2.6cqw;margin:.4cqw 0;border-radius:2cqw}
+.mi.on{background:var(--gold);color:#17241e;font-weight:600}
+.mi.on::before{content:"\25B8\00A0"}
+.mi.off{color:#f4ecd266}
+.ttl{display:grid;justify-items:center;align-content:center;height:100%;text-align:center;gap:1cqw}
+.ttl svg{width:9cqw;height:auto}
+.ttl strong{font-size:9cqw;font-weight:600;color:var(--gold);line-height:1}
+.ttl span{font-size:4.2cqw}
+.slot{display:grid;grid-template-columns:12cqw minmax(0,1fr) 8cqw 19cqw;gap:2cqw;align-items:center;padding:1.3cqw 2.4cqw;margin-bottom:1.6cqw;border-radius:2cqw;background:#ffffff14;font-size:3.7cqw}
+.slot.on{background:var(--gold);color:#17241e;font-weight:600}
+.dim .slot{opacity:.3}
+.ask{position:absolute;left:24cqw;top:12cqw;width:52cqw;padding:3cqw;border:.6cqw solid var(--gold);border-radius:3cqw;background:#0b1f19;text-align:center}
+.ask p{margin:0 0 1cqw;font-size:4.4cqw;max-width:none}
+.ask small{display:block;font-size:3.4cqw;color:#f4ecd2bb;margin-bottom:1.4cqw}
+.ask .mi{margin:.6cqw auto}
+.set{display:grid;grid-template-columns:22cqw minmax(0,1fr);align-items:center;padding:1.6cqw 2.6cqw;margin-bottom:1.6cqw;border-radius:2cqw}
+.set.on{background:var(--gold);color:#17241e;font-weight:600}
+.pips{display:flex;gap:1cqw;align-items:center}
+.pips i{width:3cqw;height:3cqw;border-radius:50%;border:.4cqw solid currentColor}
+.pips i.f{background:currentColor}
+.pips em{font-style:normal;margin-left:1.4cqw}
+.parts{columns:2;column-gap:28px;margin:4px 0 0;padding-left:1.2em;font-size:16px}
+.parts li{break-inside:avoid;margin-bottom:3px}
+.pad{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:center}
+.pad svg{width:100%;height:auto}
+.pad ul{margin:0;padding-left:1.2em}
+.setups td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){body{font-size:17px}table{font-size:15px}th,td{padding:6px}h2{font-size:28px}.sheet{padding:18px 14px}.shots{grid-template-columns:minmax(0,1fr)}.parts{columns:1}.pad{grid-template-columns:minmax(0,1fr)}.pad svg{max-width:240px}}
+@media(prefers-reduced-motion:no-preference){.blink{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5pt;line-height:1.4}
+  .cover{display:none}
+  main{padding:0;max-width:none}
+  .sheet{box-shadow:none;border-radius:0;padding:0;margin:0;break-before:page}
+  .sheet.first{break-before:auto}
+  th,.scr,.goal,.know li,.role,.card b,.scrn,.scrn *,.shot figcaption b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  table,.cards,.role,.goal,.shot,.pad{break-inside:avoid}
+  tr{break-inside:avoid}
+  .blink{animation:none}
+  h2{font-size:26px}
+  h3{margin:12px 0 4px;font-size:18px}
+  p{margin:0 0 8px}
+  th,td{padding:5px 8px}
+  .top{margin-bottom:10px}
+  .goal{margin:8px 0 10px;padding:8px 14px}
+  .case td{height:34px}
+  .write{height:34px}
+  .lines div{height:32px}
+  .rules li{margin-bottom:1px}
+  .cards{gap:6px;margin:6px 0 10px}
+  .card{padding:6px 12px}
+  .slots span{width:46px;height:46px}
+  .role{padding:8px 14px;margin:8px 0}
+  .newpage{break-before:page}
+  .shots{gap:10px 16px;margin:6px 0 8px}
+  .shot figcaption{font-size:11pt}
+  .parts{font-size:10.5pt}
+  #ref .rules{columns:2;column-gap:28px;font-size:10.5pt}
+  #ref .rules li{break-inside:avoid}
+  .pad{grid-template-columns:150px minmax(0,1fr)}
+  #ref h3{margin-top:9px}
+  #ref .know{margin:4px 0 6px}
+  .setups{font-size:10.5pt}
+  .setups th,.setups td{padding:3px 8px}
+  #ex1 .write{height:44px}
+  #ex4 td{height:58px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hill" viewBox="0 0 320 60" preserveAspectRatio="xMidYMax slice">
+      <path fill="#0f2c23" d="M0 60V40C30 33 60 31 96 37S160 30 200 33 270 42 320 35V60Z"/>
+      <path fill="#081a14" d="M0 60V48C40 42 80 46 130 50S220 40 260 45 300 50 320 47V60Z"/>
+      <g fill="#081a14"><path d="M18 50 28 22 38 50Z"/><path d="M30 50 38 30 46 50Z"/><path d="M232 46 244 14 256 46Z"/><path d="M250 47 259 27 268 47Z"/><path d="M288 49 296 31 304 49Z"/><circle cx="150" cy="44" r="9"/><circle cx="162" cy="46" r="7"/></g>
+      <circle cx="244" cy="34" r="2.2" fill="#ffd166"/>
+    </symbol>
+    <symbol id="lantern" viewBox="0 0 40 60">
+      <path d="M12 10a8 8 0 0 1 16 0" fill="none" stroke="#ffd166" stroke-width="3"/>
+      <rect x="9" y="10" width="22" height="6" rx="2" fill="#c9962f"/>
+      <rect x="11" y="16" width="18" height="30" rx="5" fill="#ffd166"/>
+      <rect x="15" y="20" width="10" height="22" rx="4" fill="#fff3c4"/>
+      <rect x="8" y="46" width="24" height="6" rx="2" fill="#c9962f"/>
+    </symbol>
+  </defs>
+</svg>
+<header class="cover">
+  <div>
+    <h1>Lantern Hollow menu: worksheets</h1>
+    <p>Practise writing test steps a tester can follow exactly. The subject is the main menu and the load and save screens of a made-up game. Keep the reference card beside you. Write on the sheets in pen or pencil.</p>
+    <ul class="toc">
+      <li><a href="#ref">Reference card</a></li>
+      <li><a href="#ex1">1. Clear or vague?</a></li>
+      <li><a href="#ex2">2. Tell the player</a></li>
+      <li><a href="#ex3">3. Put the cards in order</a></li>
+      <li><a href="#ex4">4. What will the game show?</a></li>
+      <li><a href="#ex5">5. Write a test case</a></li>
+      <li><a href="#ex6">6. Pass or fail?</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+
+<section class="sheet first" id="ref">
+  <div class="top"><span><b>Reference card</b> Keep this beside you</span></div>
+  <h2>The Lantern Hollow menu</h2>
+  <p>Lantern Hollow is a made-up game. These are its menu screens. The gold bar is the <b>highlight</b>: it shows which option A will choose.</p>
+  <div class="shots">
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="Title screen: a lantern, the words Lantern Hollow, and Press A to start.">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="ttl"><svg viewBox="0 0 40 60" aria-hidden="true"><use href="#lantern"/></svg><strong>Lantern Hollow</strong><span class="blink">Press A to start</span></div>
+      </div>
+      <figcaption><b>1</b>Title screen</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="Main menu: Continue (highlighted), New Game, Load Game, Settings, Quit.">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="hd">Lantern Hollow</div>
+        <span class="mi on">Continue</span><span class="mi">New Game</span><span class="mi">Load Game</span><span class="mi">Settings</span><span class="mi">Quit</span>
+      </div>
+      <figcaption><b>2</b>Main menu</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="Main menu with no saves: Continue is greyed out, New Game is highlighted.">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="hd">Lantern Hollow</div>
+        <span class="mi off">Continue</span><span class="mi on">New Game</span><span class="mi">Load Game</span><span class="mi">Settings</span><span class="mi">Quit</span>
+      </div>
+      <figcaption><b>3</b>Main menu when there are no saves</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="Load Game screen: Slot 1 Mossy Bridge 1:15 02/12/2026 (highlighted), Slot 2 Old Mill 3:42 05/12/2026, Slot 3 Empty.">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="hd">Load Game</div>
+        <div class="slot on"><span>Slot 1</span><span>Mossy Bridge</span><span>1:15</span><span>02/12/2026</span></div>
+        <div class="slot"><span>Slot 2</span><span>Old Mill</span><span>3:42</span><span>05/12/2026</span></div>
+        <div class="slot"><span>Slot 3</span><span>Empty</span><span></span><span></span></div>
+      </div>
+      <figcaption><b>4</b>Load Game</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="A box over the Load Game screen: Load this save? Slot 1, Mossy Bridge. Yes, and No (highlighted).">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="dim"><div class="hd">Load Game</div>
+          <div class="slot"><span>Slot 1</span><span>Mossy Bridge</span><span>1:15</span><span>02/12/2026</span></div>
+          <div class="slot"><span>Slot 2</span><span>Old Mill</span><span>3:42</span><span>05/12/2026</span></div>
+          <div class="slot"><span>Slot 3</span><span>Empty</span><span></span><span></span></div></div>
+        <div class="ask"><p>Load this save?</p><small>Slot 1: Mossy Bridge</small><span class="mi">Yes</span><span class="mi on">No</span></div>
+      </div>
+      <figcaption><b>5</b>Confirmation box</figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="scrn" role="img" aria-label="Settings screen: Music at 7 out of 10 (highlighted), Subtitles Off.">
+        <svg class="hill" aria-hidden="true"><use href="#hill"/></svg>
+        <div class="hd">Settings</div>
+        <div class="set on"><span>Music</span><span class="pips"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><em>7</em></span></div>
+        <div class="set"><span>Subtitles</span><span>&#9666; Off &#9656;</span></div>
+      </div>
+      <figcaption><b>6</b>Settings</figcaption>
+    </figure>
+  </div>
+  <h3>Parts of the screens</h3>
+  <ul class="parts">
+    <li><b>Highlight</b>: the gold bar. A chooses whatever it is on.</li>
+    <li><b>Greyed option</b>: dim text. It can't be chosen.</li>
+    <li><b>Slot</b>: one of three places where a game is saved.</li>
+    <li><b>Confirmation box</b>: asks a question, with Yes and No.</li>
+    <li><b>Music bar</b>: ten dots and a number, from 0 to 10.</li>
+    <li><b>Message</b>: a short note, like <span class="scr">No save data</span>.</li>
+  </ul>
+
+  <h3 class="newpage">The controller</h3>
+  <div class="pad">
+    <svg viewBox="0 0 260 140" role="img" aria-label="A game controller with a cross-shaped direction pad on the left, and an A button and a B button on the right.">
+      <path d="M60 22h140c32 0 52 26 56 62 4 32-14 52-34 44-14-6-22-26-38-26H76c-16 0-24 20-38 26-20 8-38-12-34-44 4-36 24-62 56-62Z" fill="#22302b"/>
+      <path d="M60 28h140c26 0 44 20 49 48" fill="none" stroke="#4b5d55" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#3d4f47"><rect x="58" y="44" width="20" height="56" rx="4"/><rect x="40" y="62" width="56" height="20" rx="4"/></g>
+      <g fill="#fff"><path d="M68 48l6 9h-12z"/><path d="M68 96l6-9h-12z"/><path d="M44 72l9-6v12z"/><path d="M92 72l-9-6v12z"/></g>
+      <circle cx="176" cy="78" r="16" fill="#c9962f"/><circle cx="212" cy="62" r="16" fill="#ffd166"/>
+      <g font-family="Atkinson Hyperlegible,Verdana,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17241e"><text x="176" y="84">B</text><text x="212" y="68">A</text></g>
+    </svg>
+    <ul>
+      <li><b>Up</b> and <b>Down</b>: move the highlight</li>
+      <li><b>Left</b> and <b>Right</b>: change a setting</li>
+      <li><b>A</b>: choose what is highlighted</li>
+      <li><b>B</b>: go back</li>
+    </ul>
+  </div>
+  <h3>The player</h3>
+  <p>The player has never used a game menu. They know the names of the buttons, but not what they do. They do exactly what a step says, nothing more. They only know these actions:</p>
+  <ul class="know"><li>press</li><li>look at</li><li>check</li></ul>
+  <p class="tip">A clear step names one button and how many times to press it. For example: Press Down twice. "Select" and "choose" are not buttons, so the player won't know what to press.</p>
+  <h3>Test setups</h3>
+  <p>Each exercise says which setup to use. In every setup, the game starts on the title screen, Music is 7 and Subtitles are Off.</p>
+  <div class="wrap"><table class="setups">
+    <thead><tr><th>Setup</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th></tr></thead>
+    <tbody>
+      <tr><td>A: two saves</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td>Old Mill, 3:42, 05/12/2026</td><td>Empty</td></tr>
+      <tr><td>B: three saves</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td>Old Mill, 3:42, 05/12/2026</td><td>Firefly Marsh, 6:08, 08/12/2026</td></tr>
+      <tr><td>C: no saves</td><td>Empty</td><td>Empty</td><td>Empty</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tip">Play time is hours:minutes. The date is the day it was saved.</p>
+  <h3>How the menu should work</h3>
+  <ol class="rules">
+    <li>On the title screen, A opens the main menu with the top option highlighted. If Continue is greyed out, New Game is highlighted.</li>
+    <li>Continue is greyed out when all three slots are empty. Otherwise, A on Continue loads the newest save straight away. Quit closes the game.</li>
+    <li>Up and Down move the highlight one option. It stops at the top and bottom instead of wrapping round. It skips greyed options. Empty slots are not greyed.</li>
+    <li>A on Load Game opens the Load Game screen with Slot 1 highlighted.</li>
+    <li>A full slot shows its area, play time and date saved. An empty slot shows <span class="scr">Empty</span>.</li>
+    <li>A on a full slot opens the box <span class="scr">Load this save?</span> with Yes above No. <b>No</b> is highlighted first.</li>
+    <li>Yes loads that save, and the game starts in that slot's area. No goes back to the slot list, with the same slot highlighted.</li>
+    <li>A on an empty slot shows <span class="scr">No save data</span>. Nothing else happens.</li>
+    <li>B goes back one screen, with the option you came from highlighted. On the title screen and the main menu, B does nothing.</li>
+    <li>Settings opens with Music highlighted. Left and Right change the highlighted setting. Music goes from 0 to 10 and stops at each end. Subtitles switch between On and Off. Changes are kept, even after quitting and restarting.</li>
+    <li>New Game starts a new game in Wakeful Glade, in the first empty slot. If all slots are full, it shows <span class="scr">Choose a slot</span> with Slot 1 highlighted. A on a slot warns <span class="scr">This will delete the save in Slot 2</span> (or 1, or 3), with Yes and No and <b>No</b> highlighted. Yes deletes that save and starts the new game there. No goes back to Choose a slot, with the same slot highlighted.</li>
+  </ol>
+</section>
+
+<section class="sheet" id="ex1">
+  <div class="top"><span><b>Exercise 1</b> Clear or vague?</span><span class="name">Name:</span></div>
+  <h2>Clear or vague?</h2>
+  <p>Read each step. Would the player know exactly what to do? Tick <b>Clear</b> or <b>Vague</b>. If it's vague, write a clear step instead.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>Step</th><th class="pf">Clear</th><th class="pf">Vague</th><th>Your clear step (if it was vague)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Load the game</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">2</td><td>Press A</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">3</td><td>Go to Settings</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">4</td><td>Press Down twice</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">5</td><td>Select Load Game</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">6</td><td>Press the button</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">7</td><td>Press B to go back to the main menu</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">8</td><td>Turn the music down</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">9</td><td>Press Left 3 times to set Music to 4</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+      <tr><td class="n">10</td><td>Pick Slot 2</td><td><span class="box"></span></td><td><span class="box"></span></td><td class="write"></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Think about it</h3>
+  <p>Pick one vague step. What would the player say back to you if you gave them that step?</p>
+  <div class="lines"><div></div><div></div></div>
+</section>
+
+<section class="sheet" id="ex2">
+  <div class="top"><span><b>Exercise 2</b> Tell the player</span><span class="name">Name:</span></div>
+  <h2>Tell the player what to do</h2>
+  <div class="goal"><p><b>Goal: load the save in Slot 2.</b> Use Test setup A, so Slot 2 is Old Mill. The game is on the title screen.</p></div>
+  <h3>Part A: write the steps</h3>
+  <p>Write one step on each line. Each step names one button and how many times to press it. Keep going until the game starts in Old Mill.</p>
+  <div class="wrap"><table class="case">
+    <thead><tr><th>#</th><th>Step</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td></td></tr><tr><td class="n">2</td><td></td></tr><tr><td class="n">3</td><td></td></tr>
+      <tr><td class="n">4</td><td></td></tr><tr><td class="n">5</td><td></td></tr><tr><td class="n">6</td><td></td></tr>
+      <tr><td class="n">7</td><td></td></tr><tr><td class="n">8</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Part B: swap and act it out</h3>
+  <p>Swap sheets with a partner. Your partner plays the player and reads your steps out loud, one at a time. You show what's on the screen, using the reference card.</p>
+  <div class="role">
+    <p><b>If you are playing the player:</b></p>
+    <ul>
+      <li>You have never used a game menu. You know the button names, but not what they do.</li>
+      <li>Do only what the step says. Don't fill in gaps, even if you know what they meant.</li>
+      <li>If a step is unclear, stop and ask a question, like "Which button?" or "How many times?"</li>
+    </ul>
+  </div>
+  <p>Which step made the player stop and ask? What did they ask?</p>
+  <div class="lines"><div></div><div></div></div>
+  <p>Before they started, what did the player need to know or have? A tester calls this a <b>precondition</b>.</p>
+  <div class="lines"><div></div></div>
+</section>
+
+<section class="sheet" id="ex3">
+  <div class="top"><span><b>Exercise 3</b> Put the cards in order</span><span class="name">Name:</span></div>
+  <h2>Put the cards in order</h2>
+  <div class="goal"><p><b>Goal: turn the music down from 7 to 5, then go back to the main menu.</b> Use Test setup A. The game is on the title screen.</p></div>
+  <p>These step cards are mixed up. Two of them don't belong: one is vague, and one is wrong for this goal.</p>
+  <div class="cards">
+    <div class="card"><b>A</b>Press A to open Settings</div>
+    <div class="card"><b>B</b>Turn the music down</div>
+    <div class="card"><b>C</b>Press B to go back to the main menu</div>
+    <div class="card"><b>D</b>Press Down 3 times to highlight Settings</div>
+    <div class="card"><b>E</b>Check the Music bar shows 5</div>
+    <div class="card"><b>F</b>Press Right twice</div>
+    <div class="card"><b>G</b>Press A to open the main menu</div>
+    <div class="card"><b>H</b>Check Settings is highlighted</div>
+    <div class="card"><b>I</b>Press Left twice to set Music to 5</div>
+  </div>
+  <h3>Write the letters in order</h3>
+  <ul class="slots">
+    <li><span></span>1</li><li><span></span>2</li><li><span></span>3</li><li><span></span>4</li><li><span></span>5</li><li><span></span>6</li><li><span></span>7</li>
+  </ul>
+  <h3>The two cards that don't belong</h3>
+  <div class="wrap"><table>
+    <thead><tr><th>Letter</th><th>Why doesn't it belong?</th></tr></thead>
+    <tbody><tr><td class="n write"></td><td></td></tr><tr><td class="n write"></td><td></td></tr></tbody>
+  </table></div>
+  <h3>Think about it</h3>
+  <p>Could any two of your steps swap places and still work? Why, or why not?</p>
+  <div class="lines"><div></div><div></div></div>
+</section>
+
+<section class="sheet" id="ex4">
+  <div class="top"><span><b>Exercise 4</b> What will the game show?</span><span class="name">Name:</span></div>
+  <h2>What will the game show?</h2>
+  <p>Use the rules on the reference card. Each row starts fresh on the title screen with <b>Test setup A</b>, unless it says otherwise. Write which screen shows at the end, what's highlighted, and anything else that happens.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>The player presses</th><th>Screen</th><th>Highlighted</th><th>Anything else?</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td><b>Setup C.</b> A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">2</td><td>A, then Down 6 times</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">3</td><td>A, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">4</td><td>A, Down twice, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">5</td><td>A, Down twice, A, Down twice, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">6</td><td>A, Down twice, A, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">7</td><td>A, Down twice, A, A, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">8</td><td>A, Down twice, A, A, Up, A</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">9</td><td>A, Down twice, A, B</td><td class="write"></td><td></td><td></td></tr>
+      <tr><td class="n">10</td><td>A, Down 3 times, A, Left 9 times</td><td class="write"></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">Tip: write the rule number next to your answer. It shows how you worked it out.</p>
+</section>
+
+<section class="sheet" id="ex5">
+  <div class="top"><span><b>Exercise 5</b> Write a test case</span><span class="name">Name:</span></div>
+  <h2>Write a test case</h2>
+  <div class="goal"><p><b>Test idea: start a new game, but say No when it warns it will delete the save in Slot 2. Then check that Slot 2's save is still there.</b></p></div>
+  <p>A test case has a title, preconditions, steps with the expected result for each one, and a final expected result. Write each expected result as something a tester can check by looking, like which screen shows and what's highlighted.</p>
+  <h3>Title</h3>
+  <div class="lines"><div></div></div>
+  <h3>Preconditions</h3>
+  <p class="tip">What must be true before the first step? Which test setup do you need, and why? Hint: read rule 11.</p>
+  <div class="lines"><div></div><div></div></div>
+  <h3>Steps</h3>
+  <div class="wrap"><table class="case">
+    <thead><tr><th>#</th><th>Step</th><th>Expected result</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td></td><td></td></tr><tr><td class="n">2</td><td></td><td></td></tr><tr><td class="n">3</td><td></td><td></td></tr>
+      <tr><td class="n">4</td><td></td><td></td></tr><tr><td class="n">5</td><td></td><td></td></tr><tr><td class="n">6</td><td></td><td></td></tr>
+      <tr><td class="n">7</td><td></td><td></td></tr><tr><td class="n">8</td><td></td><td></td></tr><tr><td class="n">9</td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Final expected result</h3>
+  <p class="tip">After the last step, what should the tester see on the screen?</p>
+  <div class="lines"><div></div><div></div></div>
+</section>
+
+<section class="sheet" id="ex6">
+  <div class="top"><span><b>Exercise 6</b> Pass or fail?</span><span class="name">Name:</span></div>
+  <h2>Pass or fail?</h2>
+  <p>A tester ran two test cases on new builds of the game. Compare the <b>expected</b> result with the <b>actual</b> result. Write <b>P</b> for pass or <b>F</b> for fail. A build might have a bug, or it might not.</p>
+  <h3>Run A: check the save slots, on Build 3</h3>
+  <p class="tip">Preconditions: Test setup B (three saves). The game is on the title screen.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>Step</th><th>Expected</th><th>Actual</th><th class="pf">P or F</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
+      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td></td></tr>
+      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td></td></tr>
+      <tr><td class="n">4</td><td>Look at Slot 1</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td>Mossy Bridge, 1:15, 02/12/2026</td><td></td></tr>
+      <tr><td class="n">5</td><td>Look at Slot 2</td><td>Old Mill, 3:42, 05/12/2026</td><td>Old Mill, 6:08, 05/12/2026</td><td></td></tr>
+      <tr><td class="n">6</td><td>Look at Slot 3</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td>Firefly Marsh, 6:08, 08/12/2026</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="newpage">Run B: back out of Load Game, then open Settings, on Build 5</h3>
+  <p class="tip">Preconditions: Test setup A (two saves). The game is on the title screen.</p>
+  <div class="wrap"><table>
+    <thead><tr><th>#</th><th>Step</th><th>Expected</th><th>Actual</th><th class="pf">P or F</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Press A</td><td>Main menu, Continue highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
+      <tr><td class="n">2</td><td>Press Down twice</td><td>Load Game highlighted</td><td>Load Game highlighted</td><td></td></tr>
+      <tr><td class="n">3</td><td>Press A</td><td>Load Game screen, Slot 1 highlighted</td><td>Load Game screen, Slot 1 highlighted</td><td></td></tr>
+      <tr><td class="n">4</td><td>Press B</td><td>Main menu, Load Game highlighted</td><td>Title screen, <span class="scr">Press A to start</span></td><td></td></tr>
+      <tr><td class="n">5</td><td>Press Down</td><td>Settings highlighted</td><td>Title screen, nothing changes</td><td></td></tr>
+      <tr><td class="n">6</td><td>Press A</td><td>Settings screen, Music highlighted</td><td>Main menu, Continue highlighted</td><td></td></tr>
+      <tr><td class="n">7</td><td>Look at the Music bar</td><td>Music shows 7</td><td>"I'm on the main menu. There's no Music bar."</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Think about it</h3>
+  <p>In Run B, several steps fail. Which step is the real bug, and why do the steps after it fail too?</p>
+  <div class="lines"><div></div><div></div></div>
+</section>
+
+
+</main>
+</body>
+</html>
